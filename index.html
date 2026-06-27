@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>David &amp; Evelin — 07 de julio de 2027</title>
+<meta name="description" content="Acompáñanos a celebrar la boda de David y Evelin. 07 de julio de 2027, Tijuana, B.C.">
+<meta name="theme-color" content="#B5603C">
+
+<!-- Open Graph — al compartir el enlace se mostrará esta tarjeta -->
+<meta property="og:title" content="David &amp; Evelin se casan">
+<meta property="og:description" content="07 de julio de 2027 · Tijuana, Baja California">
+<meta property="og:type" content="website">
+<!-- ✏️ EDITAR: cuando exista una fotografía principal, agrega aquí su URL pública -->
+<meta property="og:image" content="portada.jpg">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<!-- ===== TIPOGRAFÍAS — Google Fonts =====
+     ✏️ EDITAR TIPOGRAFÍAS: si deseas cambiar alguna fuente, sustituye el
+     nombre aquí y en style.css (sección 1. VARIABLES GLOBALES). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==========================================================================
+     SPRITE SVG — íconos y monograma reutilizados en toda la página.
+     ✏️ EDITAR MONOGRAMA: el diseño del sello "D & E" vive en el símbolo
+     #monogram-de. Si cambian los nombres, ajusta las iniciales y el
+     archivo favicon.svg también.
+     ========================================================================== -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="icon-location" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <path d="M12 21s-7-7.2-7-12a7 7 0 1 1 14 0c0 4.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.4"/>
+  </symbol>
+  <symbol id="icon-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <path d="M20.5 11.9a8.4 8.4 0 0 1-12.6 7.3L4 20l1-3.7a8.4 8.4 0 1 1 15.5-4.4Z"/>
+    <path d="M9 9.6c0-.4.4-1 .9-1s1 .1 1.2.5c.2.4.6 1.5.6 1.7s0 .4-.2.6c-.2.3-.4.4-.6.6-.2.2-.3.4-.1.7.3.5 1 1.2 1.6 1.6.6.4 1 .6 1.3.4.2-.2.5-.6.7-.8.2-.2.4-.3.7-.1.3.1 1.5.7 1.7.8.2.1.4.2.4.4 0 .2 0 1-.4 1.4-.4.4-1.4.9-2.6.5-1.3-.5-2.9-1.4-4-2.7-1-1.2-1.6-2.4-1.8-3Z"/>
+  </symbol>
+  <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <rect x="3.5" y="5.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>
+  </symbol>
+  <symbol id="icon-attire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <path d="M9 4 5 6.5 7 9l1.6-1.1L9 19h6l.4-11.1L17 9l2-2.5L15 4l-1.2 1.4a2 2 0 0 1-3.6 0Z"/>
+  </symbol>
+  <symbol id="icon-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <rect x="3.5" y="9.5" width="17" height="10.5" rx="1"/><path d="M3.5 13.5h17M12 9.5v10.5"/>
+    <path d="M12 9.5c-3-.2-4.5-1.6-4.5-3.2A2 2 0 0 1 9.6 4.2C11.4 4.2 12 7 12 9.5ZM12 9.5c3-.2 4.5-1.6 4.5-3.2a2 2 0 0 0-2.1-2.1C12.6 4.2 12 7 12 9.5Z"/>
+  </symbol>
+  <symbol id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <path d="M4 10v4h3.2L12 17.5v-11L7.2 10H4Z"/><path d="M16 9.5a3.3 3.3 0 0 1 0 5M18.3 7.3a6.4 6.4 0 0 1 0 9.4"/>
+  </symbol>
+  <symbol id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <path d="M4 10v4h3.2L12 17.5v-11L7.2 10H4Z"/><path d="M16.5 10.5 20 14M20 10.5l-3.5 3.5"/>
+  </symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <path d="M5 5l14 14M19 5 5 19"/>
+  </symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M4.5 12.5 9 17l10.5-11"/>
+  </symbol>
+  <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <path d="M5 9l7 7 7-7"/>
+  </symbol>
+  <symbol id="icon-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <path d="M4 8.5h2.6L8 6h8l1.4 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.4"/>
+  </symbol>
+  <symbol id="icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <path d="M12 20s-7.5-4.6-9.7-9.3C.7 7.2 2.4 4 5.7 4c2 0 3.3 1 4.3 2.5C11 5 12.3 4 14.3 4c3.3 0 5 3.2 3.4 6.7C15.5 15.4 12 20 12 20Z"/>
+  </symbol>
+  <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+    <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>
+  </symbol>
+
+  <!-- Monograma "D & E" — sello de boda con hojas de olivo -->
+  <symbol id="monogram-de" viewBox="0 0 120 120" fill="none" stroke="currentColor">
+    <circle cx="60" cy="56" r="50" stroke-width="1"/>
+    <circle cx="60" cy="56" r="41" stroke-width="0.6" opacity="0.55"/>
+    <g stroke="none" fill="currentColor">
+      <text x="38" y="66" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="500" font-size="33" text-anchor="middle">D</text>
+      <text x="60" y="48" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="400" font-size="15" text-anchor="middle">&amp;</text>
+      <text x="82" y="66" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="500" font-size="33" text-anchor="middle">E</text>
+    </g>
+    <path d="M26 90c10-7 58-7 68 0" stroke-width="0.7" opacity="0.85"/>
+    <g fill="currentColor" stroke="none" opacity="0.85">
+      <ellipse cx="34" cy="87.5" rx="2.6" ry="1.4" transform="rotate(-18 34 87.5)"/>
+      <ellipse cx="43" cy="92.5" rx="2.6" ry="1.4" transform="rotate(8 43 92.5)"/>
+      <ellipse cx="60" cy="94.5" rx="2.6" ry="1.4"/>
+      <ellipse cx="77" cy="92.5" rx="2.6" ry="1.4" transform="rotate(-8 77 92.5)"/>
+      <ellipse cx="86" cy="87.5" rx="2.6" ry="1.4" transform="rotate(18 86 87.5)"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ==========================================================================
+     1. PANTALLA DE CARGA
+     ========================================================================== -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="monogram monogram--md"><svg class="icon" aria-hidden="true"><use href="#monogram-de"/></svg></span>
+    <span class="loader__label">David &amp; Evelin</span>
+    <div class="loader__bar"></div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     2. PANTALLA DE BIENVENIDA
+     ========================================================================== -->
+<div class="cover" id="cover">
+  <img src="bienvenida.jpg" alt="" class="cover__bg" aria-hidden="true">
+  <div class="cover__content">
+    <span class="monogram monogram--lg"><svg class="icon" aria-hidden="true"><use href="#monogram-de"/></svg></span>
+    <p class="cover__sub">Nos casamos</p>
+    <!-- ✏️ EDITAR NOMBRES: cambia "David" y "Evelin" en todo el documento -->
+    <p class="script cover__names">David &amp; Evelin</p>
+    <!-- ✏️ EDITAR FECHA -->
+    <p class="cover__date">07 · 07 · 2027 — Tijuana, B.C.</p>
+    <button class="btn btn--primary" id="btn-open-invitation" type="button">
+      Abrir invitación
+    </button>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     CONTENIDO PRINCIPAL
+     ========================================================================== -->
+<main id="site-content">
+
+  <!-- 3. HERO PRINCIPAL -->
+  <section class="hero" id="inicio">
+    <div class="hero__media parallax-layer" data-parallax>
+      <!-- ✏️ EDITAR FOTOGRAFÍA PRINCIPAL (portada):
+           1) Coloca tu imagen en esta misma carpeta, por ejemplo portada.jpg
+           2) Descomenta la etiqueta <img> de abajo y bórrala del placeholder -->
+      <div class="photo-frame photo-frame--full" style="height:100%;border-radius:0;" data-has-image="true">
+        <img src="portada.jpg" alt="David y Evelin" loading="eager">
+        <div class="photo-frame__placeholder">
+          <svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg>
+          <span>Fotografía principal de portada</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__content">
+      <p class="eyebrow hero__eyebrow" data-reveal="fade-up">Nos casamos</p>
+      <h1 class="script hero__names" data-reveal="blur-in" data-reveal-delay="1">David &amp; Evelin</h1>
+      <p class="hero__date" data-reveal="fade-up" data-reveal-delay="2">07 de julio de 2027</p>
+    </div>
+    <a class="hero__scroll" href="#frase" aria-label="Desplazarse a la siguiente sección">
+      <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
+      <span>Desliza</span>
+    </a>
+  </section>
+
+  <!-- 4. FRASE PRINCIPAL -->
+  <section class="section quote" id="frase">
+    <div class="section__inner">
+      <span class="quote__mark" data-reveal="scale" aria-hidden="true">“</span>
+      <!-- ✏️ EDITAR FRASE -->
+      <p class="quote__text" data-reveal="blur-in" data-reveal-delay="1">
+        Tú tienes lo que busco, lo que deseo, lo que amo, tú lo tienes.
+      </p>
+      <div class="divider" data-reveal="fade-up" data-reveal-delay="2">
+        <span class="monogram monogram--sm"><svg class="icon" aria-hidden="true"><use href="#monogram-de"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HISTORIA DE AMOR -->
+  <section class="section story" id="historia">
+    <div class="section__inner">
+      <p class="eyebrow" data-reveal="fade-up">Nuestra historia</p>
+      <div class="story__layout">
+        <!-- ✏️ EDITAR FOTOGRAFÍAS DE LA HISTORIA DE AMOR (2 imágenes) -->
+        <div class="story__media" data-reveal="fade-up" data-reveal-delay="1">
+          <div class="photo-frame photo-frame--ratio-portrait" data-has-image="true">
+            <img src="historia-1.jpg" alt="David y Evelin" loading="lazy">
+            <div class="photo-frame__placeholder">
+              <svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg>
+              <span>Fotografía 1 — historia de amor</span>
+            </div>
+          </div>
+          <div class="photo-frame photo-frame--ratio-portrait" data-has-image="true">
+            <img src="historia-2.jpg" alt="David y Evelin" loading="lazy">
+            <div class="photo-frame__placeholder">
+              <svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg>
+              <span>Fotografía 2 — historia de amor</span>
+            </div>
+          </div>
+        </div>
+        <div class="story__text">
+          <h2 class="title-display title-h2" data-reveal="fade-up" data-reveal-delay="1">Una historia <em>escrita</em> de a poco</h2>
+          <!-- ✏️ EDITAR TEXTO: relato breve de la pareja -->
+          <p class="lead" data-reveal="fade-up" data-reveal-delay="2">
+            Entre coincidencias y conversaciones que no querían terminar, encontramos
+            la certeza de construir un camino juntos. Hoy, con el corazón lleno de
+            gratitud, queremos compartir contigo el inicio de esta nueva etapa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CUENTA REGRESIVA -->
+  <section class="section section--alt" id="cuenta-regresiva">
+    <div class="section__inner">
+      <p class="eyebrow" data-reveal="fade-up">Falta poco</p>
+      <h2 class="title-display title-h3" data-reveal="fade-up" data-reveal-delay="1">Nos vemos en...</h2>
+      <!-- Los valores se calculan automáticamente con script.js a partir de
+           la fecha y hora de la ceremonia. ✏️ EDITAR FECHA en script.js
+           (constante WEDDING_DATE) si la fecha cambia. -->
+      <div class="countdown" data-reveal="fade-up" data-reveal-delay="2">
+        <div class="countdown__unit"><span class="countdown__value" id="cd-days">00</span><span class="countdown__label">Días</span></div>
+        <div class="countdown__unit"><span class="countdown__value" id="cd-hours">00</span><span class="countdown__label">Horas</span></div>
+        <div class="countdown__unit"><span class="countdown__value" id="cd-minutes">00</span><span class="countdown__label">Min</span></div>
+        <div class="countdown__unit"><span class="countdown__value" id="cd-seconds">00</span><span class="countdown__label">Seg</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 / 8. CEREMONIA Y RECEPCIÓN -->
+  <section class="section" id="evento">
+    <div class="section__inner section__inner--wide">
+      <p class="eyebrow" data-reveal="fade-up">Itinerario</p>
+      <h2 class="title-display title-h2" data-reveal="fade-up" data-reveal-delay="1">El gran día</h2>
+      <div class="event-grid">
+        <!-- ✏️ EDITAR CEREMONIA: lugar, dirección, hora y enlace de Google Maps -->
+        <div class="event-card" data-reveal="fade-up" data-reveal-delay="1">
+          <svg class="event-card__icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+          <p class="eyebrow">Ceremonia</p>
+          <p class="event-card__time">5:00 PM</p>
+          <p class="event-card__place title-display">Parroquia San Francisco Javier</p>
+          <p class="event-card__address">Berriozabal 8203, Juárez, 22040 Tijuana, B.C.</p>
+          <a class="btn btn--outline" href="https://maps.app.goo.gl/BqeEfapVzrY9NYrz8" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#icon-location"/></svg>
+            Ver ubicación
+          </a>
+        </div>
+        <!-- ✏️ EDITAR RECEPCIÓN: lugar, dirección, hora y enlace de Google Maps -->
+        <div class="event-card" data-reveal="fade-up" data-reveal-delay="2">
+          <svg class="event-card__icon" aria-hidden="true"><use href="#icon-gift"/></svg>
+          <p class="eyebrow">Recepción</p>
+          <p class="event-card__time">6:00 PM</p>
+          <p class="event-card__place title-display">Jardines La Pérgola</p>
+          <p class="event-card__address">Amacuzac 8174, Morelos, 22056 Tijuana, B.C.</p>
+          <a class="btn btn--outline" href="https://maps.app.goo.gl/BqeEfapVzrY9NYrz8" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#icon-location"/></svg>
+            Ver ubicación
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CÓDIGO DE VESTIMENTA -->
+  <section class="section section--alt" id="vestimenta">
+    <div class="section__inner dresscode">
+      <p class="eyebrow" data-reveal="fade-up">Código de vestimenta</p>
+      <svg class="dresscode__icon" aria-hidden="true" data-reveal="scale" data-reveal-delay="1"><use href="#icon-attire"/></svg>
+      <h2 class="title-display title-h2" data-reveal="fade-up" data-reveal-delay="1">Formal</h2>
+      <div class="dresscode__swatches" data-reveal="fade-up" data-reveal-delay="2" aria-hidden="true">
+        <span class="dresscode__swatch" style="background:#8C4A30"></span>
+        <span class="dresscode__swatch" style="background:#AD8A3F"></span>
+        <span class="dresscode__swatch" style="background:#3B2E24"></span>
+        <span class="dresscode__swatch" style="background:#6E5B49"></span>
+      </div>
+      <!-- ✏️ EDITAR MENSAJE DE VESTIMENTA -->
+      <p class="dresscode__note" data-reveal="fade-up" data-reveal-delay="3">Agradecemos evitar prendas en tonos blancos y azul.</p>
+    </div>
+  </section>
+
+  <!-- 10. GALERÍA -->
+  <section class="section section--wide" id="galeria">
+    <div class="section__inner">
+      <p class="eyebrow" data-reveal="fade-up">Galería</p>
+      <h2 class="title-display title-h2" data-reveal="fade-up" data-reveal-delay="1">Momentos</h2>
+      <!-- ✏️ EDITAR GALERÍA (3 fotografías) -->
+      <div class="gallery__grid">
+        <div class="photo-frame photo-frame--ratio-wide" data-has-image="true" data-reveal="zoom" data-reveal-delay="1">
+          <img src="galeria-1.jpg" alt="David y Evelin" loading="lazy">
+          <div class="photo-frame__placeholder" style="display:none"><svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg><span>Galería 1</span></div>
+        </div>
+        <div class="photo-frame photo-frame--ratio-square" data-has-image="true" data-reveal="zoom" data-reveal-delay="2">
+          <img src="galeria-2.jpg" alt="David y Evelin" loading="lazy">
+          <div class="photo-frame__placeholder" style="display:none"><svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg><span>Galería 2</span></div>
+        </div>
+        <div class="photo-frame photo-frame--ratio-square" data-has-image="true" data-reveal="zoom" data-reveal-delay="3">
+          <img src="galeria-3.jpg" alt="David y Evelin" loading="lazy">
+          <div class="photo-frame__placeholder" style="display:none"><svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg><span>Galería 3</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. NUESTRA MESA DE REGALOS -->
+  <section class="section section--alt" id="regalos">
+    <div class="section__inner">
+      <p class="eyebrow" data-reveal="fade-up">Con cariño</p>
+      <svg class="gifts__icon" aria-hidden="true" data-reveal="scale" data-reveal-delay="1"><use href="#icon-gift"/></svg>
+      <h2 class="title-display title-h2" data-reveal="fade-up" data-reveal-delay="1">Nuestra Mesa de Regalos</h2>
+
+      <!-- ✏️ EDITAR MESA DE REGALOS:
+           Mientras no haya información real, se muestra el mensaje de cortesía.
+           Para activar las opciones reales:
+           1) Elimina o comenta el bloque "gifts__message" de abajo.
+           2) Descomenta el bloque "gifts__grid" y completa los enlaces (href="#")
+              de Amazon, Liverpool, Palacio de Hierro y mesa personalizada.
+           3) Descomenta y completa el bloque "gifts__bank" con los datos
+              bancarios reales y, si lo deseas, una imagen de código QR en
+              /qr-transferencia.png dentro de "gifts__qr". -->
+      <p class="gifts__message" data-reveal="fade-up" data-reveal-delay="2">
+        El mejor regalo será compartir este día con ustedes. Si desean tener un
+        detalle con nosotros, próximamente encontrarán aquí nuestra información
+        para mesa de regalos.
+      </p>
+
+      <!--
+      <div class="gifts__grid" data-reveal="fade-up" data-reveal-delay="2">
+        <a class="btn btn--outline btn--block" href="#" target="_blank" rel="noopener">Mesa de regalos — Amazon</a>
+        <a class="btn btn--outline btn--block" href="#" target="_blank" rel="noopener">Mesa de regalos — Liverpool</a>
+        <a class="btn btn--outline btn--block" href="#" target="_blank" rel="noopener">Mesa de regalos — Palacio de Hierro</a>
+        <a class="btn btn--outline btn--block" href="#" target="_blank" rel="noopener">Mesa personalizada</a>
+      </div>
+      <div class="gifts__bank">
+        <p class="eyebrow">Transferencia bancaria</p>
+        <dl>
+          <dt>Banco</dt><dd>Nombre del banco</dd>
+          <dt>Titular</dt><dd>Nombre del titular</dd>
+          <dt>CLABE</dt><dd>0000 0000 0000 0000 00</dd>
+          <dt>Mensaje</dt><dd>Gracias por acompañarnos en este día tan especial.</dd>
+        </dl>
+        <div class="gifts__qr">Código QR aquí</div>
+      </div>
+      -->
+    </div>
+  </section>
+
+  <!-- 12. CONFIRMACIÓN DE ASISTENCIA -->
+  <section class="section" id="confirmar">
+    <div class="section__inner">
+      <p class="eyebrow" data-reveal="fade-up">RSVP</p>
+      <h2 class="title-display title-h2" data-reveal="fade-up" data-reveal-delay="1">Confirma tu asistencia</h2>
+      <p class="lead" data-reveal="fade-up" data-reveal-delay="2">
+        Nos encantaría contar contigo. Por favor confírmanos antes del
+        <!-- ✏️ EDITAR FECHA LÍMITE DE CONFIRMACIÓN --> 20 de junio de 2027.
+      </p>
+      <div class="rsvp__actions" data-reveal="fade-up" data-reveal-delay="3">
+        <button class="btn btn--primary btn--block" id="btn-rsvp-open" type="button">Confirmar asistencia</button>
+        <p class="rsvp__status" id="rsvp-status">
+          <svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+          <span id="rsvp-status-text"></span>
+        </p>
+        <!-- ✏️ EDITAR WHATSAPP: número de contacto -->
+        <a class="btn btn--outline btn--block" id="link-whatsapp-contact" href="https://wa.me/526642818607" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. RECOMENDACIONES -->
+  <section class="section section--alt" id="recomendaciones">
+    <div class="section__inner notice-card" data-reveal="fade-up">
+      <svg class="notice-card__icon" aria-hidden="true"><use href="#icon-clock"/></svg>
+      <p class="eyebrow">Recomendaciones</p>
+      <!-- ✏️ EDITAR RECOMENDACIONES -->
+      <p class="lead">
+        Para disfrutar plenamente de esta celebración, les recomendamos llegar
+        al menos 20 minutos antes del inicio de la ceremonia.
+      </p>
+    </div>
+  </section>
+
+  <!-- 14. EVENTO SOLO PARA ADULTOS -->
+  <section class="section" id="adultos">
+    <div class="section__inner notice-card" data-reveal="fade-up">
+      <svg class="notice-card__icon" aria-hidden="true"><use href="#icon-heart"/></svg>
+      <p class="eyebrow">Una velada entre adultos</p>
+      <!-- ✏️ EDITAR MENSAJE SOLO ADULTOS -->
+      <p class="lead">
+        Amamos a los pequeños, pero en esta ocasión hemos decidido celebrar una
+        velada solo para adultos. Gracias por comprender y ser parte de este
+        momento tan especial.
+      </p>
+    </div>
+  </section>
+
+  <!-- 15. DESPEDIDA -->
+  <section class="farewell" id="despedida">
+    <div class="farewell__media parallax-layer" data-parallax>
+      <!-- ✏️ EDITAR FOTOGRAFÍA DE DESPEDIDA -->
+      <div class="photo-frame photo-frame--full" style="height:100%;border-radius:0;" data-has-image="true">
+        <img src="despedida.jpg" alt="David y Evelin" loading="lazy">
+        <div class="photo-frame__placeholder">
+          <svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg>
+          <span>Fotografía de despedida</span>
+        </div>
+      </div>
+    </div>
+    <div class="section__inner farewell__content">
+      <span class="monogram monogram--md" data-reveal="scale"><svg class="icon" aria-hidden="true"><use href="#monogram-de"/></svg></span>
+      <p class="script" style="font-size:2.4rem" data-reveal="blur-in" data-reveal-delay="1">Gracias por acompañarnos</p>
+      <p class="lead" style="color:rgba(250,244,233,0.85)" data-reveal="fade-up" data-reveal-delay="2">07 de julio de 2027</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==========================================================================
+     16. FOOTER
+     ========================================================================== -->
+<footer class="site-footer">
+  <button class="monogram monogram--sm" id="btn-scroll-top" aria-label="Volver al inicio" style="cursor:pointer;background:none;border:none;padding:0;">
+    <svg class="icon" aria-hidden="true"><use href="#monogram-de"/></svg>
+  </button>
+  <p class="site-footer__names">David &amp; Evelin</p>
+  <p class="fineprint" style="color:rgba(250,244,233,0.6)">07 de julio de 2027 · Tijuana, Baja California</p>
+  <p class="site-footer__credit">Invitación digital diseñada con cariño</p>
+</footer>
+
+<!-- ==========================================================================
+     MODAL — CONFIRMACIÓN DE ASISTENCIA
+     ========================================================================== -->
+<div class="modal-backdrop" id="rsvp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rsvp-modal-title">
+  <div class="modal" id="rsvp-modal">
+    <button class="modal__close" id="rsvp-modal-close" type="button" aria-label="Cerrar">
+      <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+    </button>
+    <span class="monogram monogram--sm"><svg class="icon" aria-hidden="true"><use href="#monogram-de"/></svg></span>
+    <h3 class="title-display title-h3" id="rsvp-modal-title">¿Nos acompañarás?</h3>
+    <p class="fineprint">Puedes modificar tu respuesta cuando quieras desde este mismo botón.</p>
+
+    <form class="modal__form" id="rsvp-form">
+      <div class="modal__field">
+        <label for="rsvp-name">Tu nombre</label>
+        <input type="text" id="rsvp-name" name="name" placeholder="Nombre y apellido" autocomplete="name" required>
+      </div>
+
+      <div class="modal__options" role="group" aria-label="Selecciona tu respuesta">
+        <button type="button" class="rsvp-option" data-value="asistire" aria-pressed="false">
+          Asistiré <svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+        </button>
+        <button type="button" class="rsvp-option" data-value="no-asistire" aria-pressed="false">
+          No podré asistir <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+        <button type="button" class="rsvp-option" data-value="aun-no-se" aria-pressed="false">
+          Aún no lo sé <svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg>
+        </button>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block" id="rsvp-submit">Guardar respuesta</button>
+      <p class="fineprint" id="rsvp-form-error" style="color:#8C4A30;display:none;">Por favor escribe tu nombre y elige una opción.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     ELEMENTOS FLOTANTES — música y contacto
+     ========================================================================== -->
+<div class="floating-stack">
+  <!-- ✏️ EDITAR MÚSICA: el reproductor usa la API oculta de YouTube.
+       El identificador del video se configura en script.js (YT_VIDEO_ID).
+       Video actual: "Young and Beautiful" — Lana Del Rey. -->
+  <button class="fab fab--music" id="music-toggle" type="button" aria-label="Reproducir música" aria-pressed="false">
+    <svg class="icon icon-off" aria-hidden="true"><use href="#icon-sound-off"/></svg>
+    <svg class="icon icon-on" aria-hidden="true"><use href="#icon-sound-on"/></svg>
+  </button>
+  <!-- ✏️ EDITAR WHATSAPP: número de contacto (formato wa.me) -->
+  <a class="fab fab--whatsapp" href="https://wa.me/526642818607" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+  </a>
+</div>
+
+<!-- Contenedor oculto del reproductor de YouTube (sin interfaz visible) -->
+<div id="yt-player-container" style="position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;overflow:hidden;" aria-hidden="true">
+  <div id="yt-player"></div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>

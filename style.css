@@ -1,0 +1,814 @@
+/* ==========================================================================
+   David & Evelin — Invitación Digital Premium
+   Hoja de estilos principal
+   --------------------------------------------------------------------------
+   Concepto visual: Vintage Elegante / editorial de lujo.
+   Paleta: terracota + beige cálido + dorado, sobre papel texturizado.
+   Tipografías: Cormorant Garamond (display), Parisienne (manuscrita),
+   Jost (texto / UI).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIABLES GLOBALES
+   Para personalizar la paleta de colores de futuras invitaciones,
+   modifica únicamente los valores de esta sección.
+   -------------------------------------------------------------------------- */
+:root{
+  /* Color principal — Terracota */
+  --color-terracotta:        #B5603C;
+  --color-terracotta-deep:   #8C4A30;
+  --color-terracotta-soft:   #C97E58;
+
+  /* Color secundario — Beige cálido */
+  --color-beige:              #EFE2D1;
+  --color-beige-light:        #FAF4E9;
+  --color-paper:              #FCF8F0;
+
+  /* Color de acento — Dorado */
+  --color-gold:                #AD8A3F;
+  --color-gold-light:          #D7BD80;
+  --color-gold-pale:           #E8DAB8;
+
+  /* Tinta / texto */
+  --color-ink:                 #3B2E24;
+  --color-ink-soft:            #6E5B49;
+  --color-ink-faint:           #A6927E;
+  --color-white:               #FFFDF8;
+
+  /* Tipografías — Google Fonts (ver index.html <head>) */
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-script:  'Parisienne', cursive;
+  --font-body:    'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Escala tipográfica */
+  --fs-eyebrow:    0.72rem;
+  --fs-body:       1rem;
+  --fs-lead:       1.15rem;
+  --fs-h3:         1.6rem;
+  --fs-h2:         2.5rem;
+  --fs-h1:         3.4rem;
+  --fs-script-sm:  2.2rem;
+  --fs-script-lg:  4.6rem;
+
+  /* Espaciado */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.6rem;
+  --space-4: 2.4rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+  --space-7: 9rem;
+
+  /* Layout */
+  --container-w: 640px;
+  --container-pad: 7vw;
+  --radius-sm: 4px;
+  --radius-md: 14px;
+  --border-hairline: 1px solid rgba(173, 138, 63, 0.35);
+
+  /* Sombra "lujo discreto" */
+  --shadow-soft: 0 18px 45px -20px rgba(59, 46, 36, 0.35);
+  --shadow-card: 0 12px 30px -14px rgba(59, 46, 36, 0.28);
+
+  /* Velocidades de transición */
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-slow: 1.1s;
+  --t-med: 0.6s;
+  --t-fast: 0.32s;
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET Y BASE
+   -------------------------------------------------------------------------- */
+*, *::before, *::after{ box-sizing: border-box; }
+
+html{
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body{
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Textura de papel de algodón sutil — generada con ruido SVG, sin imágenes
+   externas. Se aplica como capa fija detrás de todo el contenido. */
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(181, 96, 60, 0.05), transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(173, 138, 63, 0.06), transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.23  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: auto, auto, 180px 180px;
+}
+
+img{ max-width: 100%; display: block; }
+button{ font-family: inherit; }
+a{ color: inherit; text-decoration: none; }
+ul{ margin: 0; padding: 0; list-style: none; }
+h1,h2,h3,h4,p{ margin: 0; }
+
+/* Foco visible — accesibilidad de teclado */
+a:focus-visible,
+button:focus-visible{
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Respeta la preferencia de movimiento reducido del sistema */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* --------------------------------------------------------------------------
+   3. TIPOGRAFÍA
+   -------------------------------------------------------------------------- */
+.eyebrow{
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.eyebrow::before, .eyebrow::after{
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.title-display{
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+.title-display em{ font-style: italic; color: var(--color-terracotta); }
+
+.title-h1{ font-size: var(--fs-h1); }
+.title-h2{ font-size: var(--fs-h2); }
+.title-h3{ font-size: var(--fs-h3); font-weight: 500; }
+
+.script{
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: var(--color-terracotta-deep);
+  line-height: 1;
+}
+
+.lead{
+  font-size: var(--fs-lead);
+  line-height: 1.75;
+  color: var(--color-ink-soft);
+  font-weight: 300;
+}
+
+.fineprint{
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-faint);
+  font-weight: 400;
+}
+
+/* --------------------------------------------------------------------------
+   4. LAYOUT / CONTENEDORES
+   -------------------------------------------------------------------------- */
+.section{
+  position: relative;
+  padding: var(--space-6) var(--container-pad);
+  display: flex;
+  justify-content: center;
+}
+.section__inner{
+  width: 100%;
+  max-width: var(--container-w);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.section--wide .section__inner{ max-width: 900px; }
+.section__inner--wide{ max-width: 900px; }
+.section--alt{ background: linear-gradient(180deg, rgba(239,226,209,0.55), rgba(239,226,209,0) 80%); }
+
+/* Línea divisoria fina dorada, con motivo central opcional */
+.divider{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  color: var(--color-gold);
+}
+.divider::before, .divider::after{
+  content: "";
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+.divider::after{ background: linear-gradient(90deg, currentColor, transparent); }
+.divider .icon{ width: 18px; height: 18px; opacity: 0.85; }
+.divider .monogram{ width: 32px; height: 32px; }
+
+/* --------------------------------------------------------------------------
+   5. MONOGRAMA — elemento de marca, reutilizado en toda la invitación
+   -------------------------------------------------------------------------- */
+.monogram{
+  display: inline-flex;
+  color: var(--color-gold);
+}
+.monogram svg{ display: block; }
+.monogram--sm{ width: 64px; height: 64px; }
+.monogram--md{ width: 92px; height: 92px; }
+.monogram--lg{ width: 140px; height: 140px; }
+
+/* --------------------------------------------------------------------------
+   6. BOTONES
+   -------------------------------------------------------------------------- */
+.btn{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 0.95em 2.1em;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--t-fast) var(--ease-lux), box-shadow var(--t-fast) var(--ease-lux), background-color var(--t-fast) var(--ease-lux), color var(--t-fast) var(--ease-lux), border-color var(--t-fast) var(--ease-lux);
+  white-space: nowrap;
+}
+.btn .icon{ width: 16px; height: 16px; flex-shrink: 0; }
+
+.btn--primary{
+  background: var(--color-terracotta);
+  color: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+.btn--primary:hover{ background: var(--color-terracotta-deep); transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+
+.btn--outline{
+  background: transparent;
+  border-color: var(--color-gold);
+  color: var(--color-ink);
+}
+.btn--outline:hover{ background: var(--color-gold); border-color: var(--color-gold); color: var(--color-white); transform: translateY(-2px); }
+
+.btn--ghost{
+  background: rgba(255,253,248,0.5);
+  border-color: rgba(173,138,63,0.4);
+  color: var(--color-ink);
+  backdrop-filter: blur(6px);
+}
+.btn--ghost:hover{ background: var(--color-white); transform: translateY(-2px); }
+
+.btn--block{ width: 100%; white-space: normal; text-align: center; word-break: break-word; }
+.btn:active{ transform: translateY(0) scale(0.98); }
+
+/* --------------------------------------------------------------------------
+   7. PANTALLA DE CARGA
+   -------------------------------------------------------------------------- */
+.loader{
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-paper);
+  transition: opacity 0.9s var(--ease-lux), visibility 0.9s var(--ease-lux);
+}
+.loader__inner{ display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.loader .monogram{ animation: loaderBreathe 2.4s ease-in-out infinite; }
+.loader__label{ font-size: var(--fs-eyebrow); letter-spacing: 0.32em; text-transform: uppercase; color: var(--color-ink-faint); }
+.loader__bar{ width: 140px; height: 1px; background: rgba(173,138,63,0.25); overflow: hidden; position: relative; }
+.loader__bar::after{
+  content:"";
+  position: absolute; inset: 0;
+  width: 40%;
+  background: var(--color-gold);
+  animation: loaderTravel 1.6s ease-in-out infinite;
+}
+.loader.is-hidden{ opacity: 0; visibility: hidden; pointer-events: none; }
+
+@keyframes loaderBreathe{ 0%,100%{ transform: scale(1); opacity: 0.9;} 50%{ transform: scale(1.05); opacity: 1;} }
+@keyframes loaderTravel{ 0%{ left: -40%; } 100%{ left: 100%; } }
+
+/* --------------------------------------------------------------------------
+   8. PANTALLA DE BIENVENIDA (PORTADA / ENVOLVENTE)
+   -------------------------------------------------------------------------- */
+.cover{
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-4);
+  background: linear-gradient(180deg, var(--color-beige-light) 0%, var(--color-beige) 60%, var(--color-terracotta-soft) 130%);
+  transition: transform 1s var(--ease-lux), opacity 1s var(--ease-lux);
+  overflow: hidden;
+}
+.cover__bg{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 0;
+}
+.cover__content{ position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); max-width: 420px; }
+.cover::before{
+  content:"";
+  position: absolute; inset: 0;
+  border: 1px solid rgba(173,138,63,0.0);
+  margin: 22px;
+  border: 1px solid rgba(173,138,63,0.45);
+  pointer-events: none;
+  z-index: 2;
+}
+.cover .monogram{ margin-bottom: var(--space-1); }
+.cover__names{ font-size: var(--fs-script-sm); }
+.cover__sub{ font-size: var(--fs-eyebrow); letter-spacing: 0.34em; text-transform: uppercase; color: var(--color-ink-soft); }
+.cover__date{ font-family: var(--font-display); font-size: 1.05rem; letter-spacing: 0.08em; color: var(--color-ink); }
+.cover .btn{ margin-top: var(--space-2); }
+
+.cover.is-open{ transform: translateY(-100%); opacity: 0; pointer-events: none; }
+
+/* --------------------------------------------------------------------------
+   9. HERO PRINCIPAL
+   -------------------------------------------------------------------------- */
+.hero{
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--space-5) var(--container-pad) var(--space-6);
+  overflow: hidden;
+}
+.hero__media{
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hero__media .photo-frame{ height: 100%; border-radius: 0; }
+.hero__media::after{
+  content:"";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(59,46,36,0.05) 0%, rgba(59,46,36,0.15) 55%, rgba(38,28,21,0.78) 100%);
+}
+.hero__content{ position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; color: var(--color-white); }
+.hero__eyebrow{ color: var(--color-gold-light); }
+.hero__eyebrow::before, .hero__eyebrow::after{ background: var(--color-gold-light); }
+.hero__names{ font-size: var(--fs-script-lg); color: var(--color-white); text-shadow: 0 8px 30px rgba(0,0,0,0.25); }
+.hero__date{ font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 0.1em; }
+.hero__scroll{
+  position: absolute;
+  bottom: var(--space-3);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  color: var(--color-white);
+  z-index: 1;
+}
+.hero__scroll .icon{ width: 16px; height: 16px; animation: scrollHint 2.2s ease-in-out infinite; }
+.hero__scroll span{ font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.85; }
+@keyframes scrollHint{ 0%,100%{ transform: translateY(0); opacity: 0.6;} 50%{ transform: translateY(6px); opacity: 1;} }
+
+/* --------------------------------------------------------------------------
+   10. MARCOS DE FOTOGRAFÍA (placeholders elegantes, reemplazables)
+   -------------------------------------------------------------------------- */
+.photo-frame{
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: linear-gradient(155deg, var(--color-beige) 0%, var(--color-gold-pale) 100%);
+  box-shadow: var(--shadow-card);
+}
+.photo-frame img{ width: 100%; height: 100%; object-fit: cover; }
+.photo-frame--ratio-portrait{ aspect-ratio: 4 / 5; }
+.photo-frame--ratio-square{ aspect-ratio: 1 / 1; }
+.photo-frame--ratio-wide{ aspect-ratio: 4 / 3; }
+.photo-frame--full{ aspect-ratio: auto; }
+
+/* Marcador visible solo mientras no exista una fotografía real */
+.photo-frame__placeholder{
+  position: absolute; inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: var(--space-2);
+  color: var(--color-terracotta-deep);
+}
+.photo-frame__placeholder .icon{ width: 26px; height: 26px; opacity: 0.7; }
+.photo-frame__placeholder span{ font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-soft); max-width: 70%; }
+.photo-frame[data-has-image="true"] .photo-frame__placeholder{ display: none; }
+
+/* En las secciones a pantalla completa (hero y despedida) el marcador se ve
+   sobre un velo oscuro: se aclara para mantener buena legibilidad. */
+.hero .photo-frame__placeholder,
+.farewell .photo-frame__placeholder{
+  color: rgba(250, 244, 233, 0.85);
+  justify-content: flex-start;
+  padding-top: var(--space-5);
+}
+.hero .photo-frame__placeholder span,
+.farewell .photo-frame__placeholder span{ color: rgba(250, 244, 233, 0.7); }
+
+/* --------------------------------------------------------------------------
+   11. FRASE PRINCIPAL
+   -------------------------------------------------------------------------- */
+.quote{ gap: var(--space-3) !important; }
+.quote__mark{ font-family: var(--font-display); font-size: 2.4rem; color: var(--color-gold); line-height: 1; }
+.quote__text{ font-family: var(--font-display); font-style: italic; font-size: 1.5rem; line-height: 1.55; color: var(--color-ink); max-width: 30ch; }
+.quote__credit{ font-size: var(--fs-eyebrow); letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-ink-faint); }
+
+/* --------------------------------------------------------------------------
+   12. HISTORIA DE AMOR
+   -------------------------------------------------------------------------- */
+.story__media{ display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); width: 100%; }
+.story__media .photo-frame:first-child{ transform: translateY(14px); }
+
+/* --------------------------------------------------------------------------
+   13. CUENTA REGRESIVA
+   -------------------------------------------------------------------------- */
+.countdown{ display: flex; gap: var(--space-2); justify-content: center; flex-wrap: wrap; }
+.countdown__unit{
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  min-width: 76px;
+  padding: var(--space-2) var(--space-1);
+  border: var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: rgba(255,253,248,0.5);
+}
+.countdown__value{ font-family: var(--font-display); font-size: 2.1rem; color: var(--color-terracotta-deep); font-weight: 500; min-width: 2ch; }
+.countdown__label{ font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-ink-soft); }
+
+/* --------------------------------------------------------------------------
+   14. TARJETAS DE EVENTO (ceremonia / recepción)
+   -------------------------------------------------------------------------- */
+.event-grid{ display: flex; flex-direction: column; gap: var(--space-4); width: 100%; }
+.event-card{
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius-md);
+  background: rgba(255,253,248,0.65);
+  border: var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+.event-card__icon{ width: 38px; height: 38px; color: var(--color-gold); }
+.event-card__time{ font-family: var(--font-display); font-size: 1.6rem; color: var(--color-terracotta-deep); }
+.event-card__place{ font-size: var(--fs-h3); font-family: var(--font-display); }
+.event-card__address{ color: var(--color-ink-soft); font-size: 0.92rem; max-width: 28ch; }
+
+/* --------------------------------------------------------------------------
+   15. CÓDIGO DE VESTIMENTA
+   -------------------------------------------------------------------------- */
+.dresscode{ display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+.dresscode__icon{ width: 34px; height: 34px; color: var(--color-gold); }
+.dresscode__note{
+  margin-top: var(--space-2);
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.7em 1.3em;
+  border-radius: 999px;
+  background: var(--color-beige);
+  color: var(--color-ink-soft);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+.dresscode__swatches{ display: flex; gap: 0.5rem; margin-top: var(--space-1); }
+.dresscode__swatch{ width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(173,138,63,0.4); }
+
+/* --------------------------------------------------------------------------
+   16. GALERÍA
+   -------------------------------------------------------------------------- */
+.gallery__grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  width: 100%;
+}
+.gallery__grid .photo-frame:nth-child(1){ grid-column: span 2; }
+
+/* --------------------------------------------------------------------------
+   17. MESA DE REGALOS
+   -------------------------------------------------------------------------- */
+.gifts__icon{ width: 40px; height: 40px; color: var(--color-gold); }
+.gifts__message{
+  padding: var(--space-3);
+  border: 1px dashed rgba(173,138,63,0.5);
+  border-radius: var(--radius-md);
+  background: rgba(239,226,209,0.4);
+  font-style: italic;
+  color: var(--color-ink-soft);
+}
+.gifts__grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  width: 100%;
+}
+.gifts__bank{
+  margin-top: var(--space-1);
+  width: 100%;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: var(--border-hairline);
+  background: rgba(255,253,248,0.65);
+  display: flex; flex-direction: column; gap: 0.5rem;
+  text-align: left;
+}
+.gifts__bank dl{ display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.8rem; margin: 0; font-size: 0.92rem; }
+.gifts__bank dt{ color: var(--color-ink-faint); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.gifts__bank dd{ margin: 0; color: var(--color-ink); }
+.gifts__bank .eyebrow{ justify-content: flex-start; }
+.gifts__bank .eyebrow::before{ display: none; }
+.gifts__qr{
+  width: 120px; height: 120px;
+  margin: var(--space-1) auto 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px dashed rgba(173,138,63,0.5);
+  border-radius: var(--radius-sm);
+  font-size: 0.62rem;
+  text-align: center;
+  color: var(--color-ink-faint);
+  padding: var(--space-1);
+}
+
+/* --------------------------------------------------------------------------
+   18. CONFIRMACIÓN DE ASISTENCIA (RSVP)
+   -------------------------------------------------------------------------- */
+.rsvp__actions{ display: flex; flex-direction: column; gap: var(--space-2); width: 100%; max-width: 320px; }
+.rsvp__status{
+  display: none;
+  align-items: center; gap: 0.6rem;
+  padding: 0.8em 1.2em;
+  border-radius: 999px;
+  background: var(--color-beige);
+  color: var(--color-terracotta-deep);
+  font-size: 0.85rem;
+}
+.rsvp__status.is-visible{ display: inline-flex; }
+.rsvp__status .icon{ width: 16px; height: 16px; }
+
+/* Modal RSVP */
+.modal-backdrop{
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(38,28,21,0.55);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--space-2);
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--t-med) var(--ease-lux), visibility var(--t-med) var(--ease-lux);
+}
+.modal-backdrop.is-visible{ opacity: 1; visibility: visible; }
+
+.modal{
+  width: 100%; max-width: 420px;
+  background: var(--color-paper);
+  border-radius: var(--radius-md);
+  border: var(--border-hairline);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-4) var(--space-3);
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-3);
+  transform: translateY(18px) scale(0.97);
+  opacity: 0;
+  transition: transform var(--t-med) var(--ease-lux), opacity var(--t-med) var(--ease-lux);
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.modal-backdrop.is-visible .modal{ transform: translateY(0) scale(1); opacity: 1; }
+
+.modal__close{
+  position: absolute;
+  top: var(--space-2); right: var(--space-2);
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; border: var(--border-hairline);
+  color: var(--color-ink-soft);
+  cursor: pointer;
+}
+.modal__close .icon{ width: 14px; height: 14px; }
+.modal__close:hover{ background: var(--color-gold); color: var(--color-white); }
+.modal{ position: relative; }
+
+.modal__options{ display: flex; flex-direction: column; gap: var(--space-1); width: 100%; }
+.rsvp-option{
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%;
+  padding: 0.9em 1.2em;
+  border-radius: var(--radius-sm);
+  border: var(--border-hairline);
+  background: rgba(255,253,248,0.6);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease-lux), border-color var(--t-fast) var(--ease-lux), transform var(--t-fast) var(--ease-lux);
+}
+.rsvp-option:hover{ border-color: var(--color-gold); transform: translateX(3px); }
+.rsvp-option[aria-pressed="true"]{ background: var(--color-terracotta); color: var(--color-white); border-color: var(--color-terracotta); }
+.rsvp-option .icon{ width: 16px; height: 16px; opacity: 0.7; }
+
+.modal__form{ width: 100%; display: flex; flex-direction: column; gap: var(--space-2); text-align: left; }
+.modal__field{ display: flex; flex-direction: column; gap: 0.35rem; }
+.modal__field label{ font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-faint); }
+.modal__field input{
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.7em 0.9em;
+  border-radius: var(--radius-sm);
+  border: var(--border-hairline);
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+.modal__field input:focus{ outline: none; border-color: var(--color-gold); }
+
+/* --------------------------------------------------------------------------
+   19. RECOMENDACIONES / SOLO ADULTOS
+   -------------------------------------------------------------------------- */
+.notice-card{
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius-md);
+  background: rgba(239,226,209,0.4);
+  border: var(--border-hairline);
+}
+.notice-card__icon{ width: 32px; height: 32px; color: var(--color-gold); }
+
+/* --------------------------------------------------------------------------
+   20. DESPEDIDA
+   -------------------------------------------------------------------------- */
+.farewell{
+  position: relative;
+  min-height: 70vh;
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.farewell__media{ position: absolute; inset: 0; z-index: -1; }
+.farewell__media::after{ content:""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(38,28,21,0.55), rgba(38,28,21,0.78)); }
+.farewell__content{ position: relative; z-index: 1; color: var(--color-white); display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.farewell .monogram{ color: var(--color-gold-light); }
+.farewell .script{ color: var(--color-gold-light); }
+
+/* --------------------------------------------------------------------------
+   21. FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer{
+  padding: var(--space-5) var(--container-pad) var(--space-4);
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+  background: var(--color-ink);
+  color: var(--color-beige-light);
+}
+.site-footer .monogram{ color: var(--color-gold-light); }
+.site-footer__names{ font-family: var(--font-script); font-size: 1.8rem; }
+.site-footer__credit{ font-size: 0.7rem; letter-spacing: 0.08em; color: rgba(250,244,233,0.5); }
+
+/* --------------------------------------------------------------------------
+   22. ELEMENTOS FLOTANTES (música, WhatsApp)
+   -------------------------------------------------------------------------- */
+.floating-stack{
+  position: fixed;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  align-items: flex-end;
+}
+.fab{
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--color-white);
+  color: var(--color-terracotta-deep);
+  border: var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease-lux), box-shadow var(--t-fast) var(--ease-lux);
+}
+.fab:hover{ transform: translateY(-3px) scale(1.04); box-shadow: var(--shadow-soft); }
+.fab .icon{ width: 20px; height: 20px; }
+.fab--whatsapp{ background: var(--color-terracotta); color: var(--color-white); }
+.fab--music .icon-on{ display: none; }
+.fab--music.is-playing .icon-on{ display: block; }
+.fab--music.is-playing .icon-off{ display: none; }
+.fab--music.is-playing{ animation: musicPulse 2.6s ease-in-out infinite; }
+@keyframes musicPulse{ 0%,100%{ box-shadow: var(--shadow-card);} 50%{ box-shadow: 0 0 0 8px rgba(181,96,60,0.12), var(--shadow-card);} }
+
+/* --------------------------------------------------------------------------
+   23. ANIMACIONES DE REVELADO (activadas por JS / IntersectionObserver)
+   -------------------------------------------------------------------------- */
+[data-reveal]{
+  opacity: 0;
+  will-change: transform, opacity, filter;
+  transition: opacity var(--t-slow) var(--ease-lux), transform var(--t-slow) var(--ease-lux), filter var(--t-slow) var(--ease-lux);
+}
+[data-reveal].is-visible{ opacity: 1; }
+
+[data-reveal="fade-up"]{ transform: translateY(36px); }
+[data-reveal="fade-up"].is-visible{ transform: translateY(0); }
+
+[data-reveal="reveal"]{ clip-path: inset(0 0 100% 0); opacity: 1; }
+[data-reveal="reveal"].is-visible{ clip-path: inset(0 0 0% 0); }
+
+[data-reveal="scale"]{ transform: scale(0.88); }
+[data-reveal="scale"].is-visible{ transform: scale(1); }
+
+[data-reveal="blur-in"]{ filter: blur(10px); transform: translateY(10px); }
+[data-reveal="blur-in"].is-visible{ filter: blur(0); transform: translateY(0); }
+
+[data-reveal="zoom"]{ transform: scale(1.12); opacity: 0; }
+[data-reveal="zoom"].is-visible{ transform: scale(1); opacity: 1; }
+
+/* Retrasos escalonados para grupos de elementos */
+[data-reveal-delay="1"]{ transition-delay: 0.12s; }
+[data-reveal-delay="2"]{ transition-delay: 0.24s; }
+[data-reveal-delay="3"]{ transition-delay: 0.36s; }
+[data-reveal-delay="4"]{ transition-delay: 0.48s; }
+
+/* Parallax extremadamente suave en imágenes de fondo */
+.parallax-layer{ transition: transform 0.2s linear; }
+
+@media (prefers-reduced-motion: reduce){
+  [data-reveal]{ opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   24. RESPONSIVE — tablet y escritorio
+   -------------------------------------------------------------------------- */
+@media (min-width: 600px){
+  :root{
+    --fs-h1: 4rem;
+    --fs-h2: 2.9rem;
+    --fs-script-sm: 2.6rem;
+    --fs-script-lg: 5.6rem;
+    --container-pad: 6vw;
+  }
+  .gifts__grid{ grid-template-columns: 1fr 1fr; }
+  .event-grid{ flex-direction: row; }
+  .event-card{ flex: 1; }
+}
+
+@media (min-width: 1024px){
+  :root{ --container-pad: 0; }
+  .section__inner{ max-width: 720px; }
+  .section--wide .section__inner{ max-width: 1040px; }
+  .story{ }
+  .story .section__inner{ max-width: 900px; }
+  .story__layout{ display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: center; text-align: left; }
+  .story__layout .story__text{ display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
+  .gallery__grid{ grid-template-columns: repeat(3, 1fr); }
+  .gallery__grid .photo-frame:nth-child(1){ grid-column: span 1; }
+  .floating-stack{ right: var(--space-4); bottom: var(--space-4); }
+}
+
+/* Pantallas muy pequeñas */
+@media (max-width: 360px){
+  :root{ --fs-script-lg: 3.6rem; --fs-h1: 2.6rem; }
+  .countdown__unit{ min-width: 64px; }
+}
